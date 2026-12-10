@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Java Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">My Java Lab</a>
+    <span class="subtle">Personal study space</span>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <h1>Java lab experiments</h1>
+      <p>Open an experiment to study its original lab-manual programs, hide the code, and practise writing and running your own version.</p>
+    </section>
+    <section id="experiment-list" class="experiment-grid" aria-label="Java lab experiments"></section>
+  </main>
+  <script src="data.js"></script>
+  <script>
+    document.getElementById("experiment-list").innerHTML = LAB_EXPERIMENTS.map(function (experiment) {
+      return '<a class="experiment-card" href="experiment.html?exp=' + experiment.id + '"><span class="experiment-number">Experiment ' + experiment.id + '</span><h2>' + experiment.title + '</h2><span class="open-link">Open experiment &rarr;</span></a>';
+    }).join("");
+  </script>
+</body>
+</html>

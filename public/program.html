@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Java Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">My Java Lab</a>
+    <a id="back-to-experiment" class="back-link" href="index.html">&larr; Experiment index</a>
+  </header>
+  <main class="container experiment-page">
+    <section id="program-header" class="intro compact"></section>
+    <nav id="program-nav" class="experiment-nav" aria-label="Program navigation"></nav>
+    <section class="mode-section" aria-labelledby="learn-title">
+      <div class="section-heading"><div><p class="eyebrow">Learn mode</p><h2 id="learn-title">Lab-manual code with line comments</h2></div><button id="toggle-code" class="secondary-button" type="button">Hide Code</button></div>
+      <div id="learn-content"></div>
+    </section>
+    <section class="mode-section practice-section" aria-labelledby="practice-title">
+      <div class="section-heading"><div><p class="eyebrow">Practice mode</p><h2 id="practice-title">Write and run Java</h2></div></div>
+      <p class="practice-note">The editor starts with the original manual code without added learning comments. Locally it uses your JDK; after Vercel deployment it uses the configured online Java runner.</p>
+      <label for="code-editor">Java code</label><textarea id="code-editor" spellcheck="false" aria-label="Java code editor"></textarea>
+      <label for="standard-input">Standard input (optional)</label><textarea id="standard-input" class="input-editor" spellcheck="false" aria-label="Standard input"></textarea>
+      <button id="run-code" class="primary-button" type="button">Compile and Run</button>
+      <div class="results-grid">
+        <section><h3>Program output</h3><pre id="program-output" class="console" aria-live="polite">Run your program to see output here.</pre></section>
+        <section><h3>Compilation / runtime errors</h3><pre id="program-errors" class="console error-console" aria-live="polite">No errors.</pre></section>
+      </div>
+    </section>
+  </main>
+  <script src="data.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

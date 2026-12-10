@@ -1,0 +1,17 @@
+{
+  "name": "javawebsite",
+  "version": "1.0.0",
+  "description": "Personal Java lab study and practice website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --check server.js && node --check api/run.js && node --check public/app.js && node --check public/experiment-index.js && node --check public/data.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}
