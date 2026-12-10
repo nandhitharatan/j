@@ -19,6 +19,7 @@
     <section id="experiment-list" class="experiment-grid" aria-label="Java lab experiments"></section>
   </main>
   <script src="data.js"></script>
+  <script src="supplied-programs.js"></script>
   <script>
     document.getElementById("experiment-list").innerHTML = LAB_EXPERIMENTS.map(function (experiment) {
       return '<a class="experiment-card" href="experiment.html?exp=' + experiment.id + '"><span class="experiment-number">Experiment ' + experiment.id + '</span><h2>' + experiment.title + '</h2><span class="open-link">Open experiment &rarr;</span></a>';
