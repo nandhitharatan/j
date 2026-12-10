@@ -15,29 +15,85 @@ document.getElementById("program-nav").innerHTML = experiment.programs.map(funct
   return '<a class="' + (item === program ? "active" : "") + '" href="program.html?exp=' + experiment.id + "&program=" + index + '">Program ' + (index + 1) + "</a>";
 }).join("");
 const learnContent = document.getElementById("learn-content");
-function lineComment(line) {
-  const statement = line.trim();
-  if (!statement) return "";
-  if (statement.startsWith("//")) return line;
-  if (statement.startsWith("import ")) return line + " // Imports the required Java library.";
-  if (/^(public )?(abstract )?(class|interface|record) /.test(statement) || statement.startsWith("class ")) return line + " // Defines a type used by this program.";
-  if (statement.includes(" main(")) return line + " // Program execution starts here.";
-  if (statement === "{") return line + " // Starts this code block.";
-  if (statement === "}") return line + " // Ends this code block.";
-  if (statement.startsWith("System.out.print")) return line + " // Displays this value on the console.";
-  if (statement.startsWith("return ")) return line + " // Returns this value to the calling method.";
-  if (statement.startsWith("if ") || statement.startsWith("if(")) return line + " // Checks this condition.";
-  if (statement.startsWith("else")) return line + " // Runs when the previous condition is false.";
-  if (statement.startsWith("for") || statement.startsWith("while") || statement.startsWith("do")) return line + " // Controls repeated execution.";
-  if (statement.startsWith("try") || statement.startsWith("catch")) return line + " // Handles a possible exception.";
-  if (statement.includes("new ")) return line + " // Creates an object or resource.";
-  if (statement.includes("=")) return line + " // Stores or updates a value.";
-  return line + " // Executes this statement.";
+function formatJava(code) {
+  const lines = [];
+  let current = "";
+  let quote = "";
+  let escaped = false;
+  let parentheses = 0;
+  let initializerBraces = 0;
+
+  function addCurrent() {
+    const text = current.trim().replace(/\s+/g, " ");
+    if (text) lines.push(text);
+    current = "";
+  }
+
+  for (let index = 0; index < code.length; index += 1) {
+    const character = code[index];
+    if (quote) {
+      current += character;
+      if (escaped) escaped = false;
+      else if (character === "\\") escaped = true;
+      else if (character === quote) quote = "";
+      continue;
+    }
+    if (character === '"' || character === "'") {
+      quote = character;
+      current += character;
+      continue;
+    }
+    if (character === "/" && code[index + 1] === "/") {
+      addCurrent();
+      const end = code.indexOf("\n", index);
+      lines.push(code.slice(index, end === -1 ? code.length : end).trim());
+      index = end === -1 ? code.length : end;
+      continue;
+    }
+    if (character === "(") parentheses += 1;
+    if (character === ")") parentheses = Math.max(0, parentheses - 1);
+    if (character === "\n") {
+      addCurrent();
+      continue;
+    }
+    if (character === "{") {
+      if (initializerBraces > 0 || current.trim().endsWith("=")) {
+        initializerBraces += 1;
+        current += character;
+      } else {
+        addCurrent();
+        lines.push("{");
+      }
+      continue;
+    }
+    if (character === "}") {
+      if (initializerBraces > 0) {
+        initializerBraces -= 1;
+        current += character;
+      } else {
+        addCurrent();
+        lines.push("}");
+      }
+      continue;
+    }
+    current += character;
+    if (character === ";" && parentheses === 0 && initializerBraces === 0) addCurrent();
+  }
+  addCurrent();
+
+  let depth = 0;
+  return lines.map(function (line) {
+    if (line === "}") depth = Math.max(0, depth - 1);
+    const formatted = "    ".repeat(depth) + line;
+    if (line === "{") depth += 1;
+    return formatted;
+  }).join("\n");
 }
-const commentedCode = program.code.split("\n").map(lineComment).join("\n");
+
+const formattedCode = formatJava(program.code);
 learnContent.innerHTML = '<article class="program-block"><h3>' + program.label + '</h3><h4>Aim</h4><p class="aim">' +
-  (program.aim || experiment.aim) + '</p><h4 class="code-label">Java program with comments</h4><pre class="manual-code"><code>' +
-  escapeHtml(commentedCode) + '</code></pre><h4>Expected output</h4><pre class="expected-output">' + escapeHtml(program.output) + "</pre></article>";
+  (program.aim || experiment.aim) + '</p><h4 class="code-label">Java program</h4><pre class="manual-code"><code>' +
+  escapeHtml(formattedCode) + '</code></pre><h4>Expected output</h4><pre class="expected-output">' + escapeHtml(program.output) + "</pre></article>";
 const toggle = document.getElementById("toggle-code");
 toggle.addEventListener("click", function () {
   const hidden = learnContent.classList.toggle("code-hidden");
