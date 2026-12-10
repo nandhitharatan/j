@@ -483,115 +483,89 @@ public class Exp9a{
   replaceProgram(10, 0, {
     label: "Student Registration Form (StudentRegistrationForm.java)",
     aim: "To create a student registration form using Swing.",
-    code: String.raw`import javax.swing.*; // Imports Swing classes used to create GUI components like JFrame, JLabel, JButton, JTextField, etc.
-import java.awt.*; // Imports AWT classes used for layouts, colors, fonts, and other GUI features.
+    code: String.raw`import javax.swing.*;
+import java.awt.*;
 
-public class StudentRegistrationForm { // Declares a public class named StudentRegistrationForm.
+public class StudentRegistrationForm {
+    public static void main(String[] args) {
+        // Frame and layout
+        JFrame frame = new JFrame("Student Registration Form");
+        frame.setSize(450, 400);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setLayout(new GridLayout(8, 2, 10, 10));
 
-    public static void main(String[] args) { // Main method: execution of the Java program starts here.
+        // Form input components
+        JLabel lblName = new JLabel("Student Name:");
+        JTextField txtName = new JTextField();
+        JLabel lblRoll = new JLabel("Roll Number:");
+        JTextField txtRoll = new JTextField();
+        JLabel lblGender = new JLabel("Gender:");
+        JPanel genderPanel = new JPanel();
+        JRadioButton male = new JRadioButton("Male");
+        JRadioButton female = new JRadioButton("Female");
+        ButtonGroup bg = new ButtonGroup();
+        bg.add(male);
+        bg.add(female);
+        genderPanel.add(male);
+        genderPanel.add(female);
 
-        // Create Frame
-        JFrame frame = new JFrame("Student Registration Form"); // Creates a window with the title Student Registration Form.
-        frame.setSize(450, 400); // Sets the width of the window to 450 pixels and height to 400 pixels.
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Closes the application when the user clicks the close button.
+        // Course, buttons and output area
+        JLabel lblCourse = new JLabel("Course:");
+        String courses[] = {"CSE", "ECE", "EEE", "MECH", "CIVIL"};
+        JComboBox<String> comboCourse = new JComboBox<>(courses);
+        JButton btnSubmit = new JButton("Submit");
+        JButton btnClear = new JButton("Clear");
+        JTextArea output = new JTextArea();
+        output.setEditable(false);
 
-        // Layout Manager
-        frame.setLayout(new GridLayout(8, 2, 10, 10)); // Arranges components in 8 rows and 2 columns with 10-pixel horizontal and vertical gaps.
+        // Add all components to the frame
+        frame.add(lblName);
+        frame.add(txtName);
+        frame.add(lblRoll);
+        frame.add(txtRoll);
+        frame.add(lblGender);
+        frame.add(genderPanel);
+        frame.add(lblCourse);
+        frame.add(comboCourse);
+        frame.add(btnSubmit);
+        frame.add(btnClear);
+        frame.add(new JLabel("Student Details:"));
+        frame.add(new JScrollPane(output));
 
-        // Student Name
-        JLabel lblName = new JLabel("Student Name:"); // Creates a label displaying Student Name.
-        JTextField txtName = new JTextField(); // Creates a text field where the student enters their name.
+        // Submit button action
+        btnSubmit.addActionListener(e -> {
+            String name = txtName.getText();
+            String roll = txtRoll.getText();
+            String gender = "";
 
-        // Roll Number
-        JLabel lblRoll = new JLabel("Roll Number:"); // Creates a label displaying Roll Number.
-        JTextField txtRoll = new JTextField(); // Creates a text field where the student enters their roll number.
+            if (male.isSelected())
+                gender = "Male";
+            else if (female.isSelected())
+                gender = "Female";
 
-        // Gender
-        JLabel lblGender = new JLabel("Gender:"); // Creates a label displaying Gender.
-        JPanel genderPanel = new JPanel(); // Creates a panel to hold the gender radio buttons.
+            String course = comboCourse.getSelectedItem().toString();
+            output.setText(
+                "Student Registration Successful\n\n" +
+                "Name : " + name +
+                "\nRoll No: " + roll +
+                "\nGender : " + gender +
+                "\nCourse : " + course
+            );
+        });
 
-        JRadioButton male = new JRadioButton("Male"); // Creates a radio button with the text Male.
-        JRadioButton female = new JRadioButton("Female"); // Creates a radio button with the text Female.
+        // Clear button action
+        btnClear.addActionListener(e -> {
+            txtName.setText("");
+            txtRoll.setText("");
+            bg.clearSelection();
+            comboCourse.setSelectedIndex(0);
+            output.setText("");
+        });
 
-        ButtonGroup bg = new ButtonGroup(); // Creates a group to ensure only one gender radio button can be selected.
-        bg.add(male); // Adds the Male radio button to the ButtonGroup.
-        bg.add(female); // Adds the Female radio button to the ButtonGroup.
-
-        genderPanel.add(male); // Adds the Male radio button to the gender panel.
-        genderPanel.add(female); // Adds the Female radio button to the gender panel.
-
-        // Course
-        JLabel lblCourse = new JLabel("Course:"); // Creates a label displaying Course.
-        String courses[] = {"CSE", "ECE", "EEE", "MECH", "CIVIL"}; // Creates a string array containing the available courses.
-
-        JComboBox<String> comboCourse = new JComboBox<>(courses); // Creates a drop-down list containing the courses from the array.
-
-        // Buttons
-        JButton btnSubmit = new JButton("Submit"); // Creates a Submit button.
-        JButton btnClear = new JButton("Clear"); // Creates a Clear button.
-
-        // Output Area
-        JTextArea output = new JTextArea(); // Creates a text area to display the registered student details.
-        output.setEditable(false); // Prevents the user from manually editing the output text area.
-
-        // Add Components
-        frame.add(lblName); // Adds the Student Name label to the frame.
-        frame.add(txtName); // Adds the Name text field to the frame.
-
-        frame.add(lblRoll); // Adds the Roll Number label to the frame.
-        frame.add(txtRoll); // Adds the Roll Number text field to the frame.
-
-        frame.add(lblGender); // Adds the Gender label to the frame.
-        frame.add(genderPanel); // Adds the panel containing the gender radio buttons to the frame.
-
-        frame.add(lblCourse); // Adds the Course label to the frame.
-        frame.add(comboCourse); // Adds the Course drop-down list to the frame.
-
-        frame.add(btnSubmit); // Adds the Submit button to the frame.
-        frame.add(btnClear); // Adds the Clear button to the frame.
-
-        frame.add(new JLabel("Student Details:")); // Creates and adds a label displaying Student Details.
-        frame.add(new JScrollPane(output)); // Adds the output text area inside a scroll pane.
-
-        // Submit Button Event
-        btnSubmit.addActionListener(e -> { // Registers an action listener that executes when the Submit button is clicked.
-
-            String name = txtName.getText(); // Gets the entered student name from the Name text field.
-            String roll = txtRoll.getText(); // Gets the entered roll number from the Roll Number text field.
-
-            String gender = ""; // Declares a string variable for gender and initializes it with an empty string.
-
-            if (male.isSelected()) // Checks whether the Male radio button is selected.
-                gender = "Male"; // Assigns Male to the gender variable if Male is selected.
-            else if (female.isSelected()) // Checks whether the Female radio button is selected if Male is not selected.
-                gender = "Female"; // Assigns Female to the gender variable if Female is selected.
-
-            String course = comboCourse.getSelectedItem().toString(); // Gets the selected course from the drop-down list and converts it to a String.
-
-            output.setText( // Sets the text displayed in the output text area.
-                "Student Registration Successful\n\n" + // Displays a success message followed by two newline characters.
-                "Name : " + name + // Displays the student name by joining the text with the name variable.
-                "\nRoll No: " + roll + // Displays the roll number on a new line.
-                "\nGender : " + gender + // Displays the selected gender on a new line.
-                "\nCourse : " + course // Displays the selected course on a new line.
-            ); // Ends the setText() statement.
-        }); // Ends the Submit button's action listener.
-
-        // Clear Button Event
-        btnClear.addActionListener(e -> { // Registers an action listener that executes when the Clear button is clicked.
-
-            txtName.setText(""); // Clears the Name text field.
-            txtRoll.setText(""); // Clears the Roll Number text field.
-            bg.clearSelection(); // Removes the selected gender radio button.
-            comboCourse.setSelectedIndex(0); // Selects the first course in the drop-down list, which is CSE.
-            output.setText(""); // Clears the student details displayed in the output area.
-
-        }); // Ends the Clear button's action listener.
-
-        // Display Frame
-        frame.setVisible(true); // Makes the registration form window visible on the screen.
-    } // Ends the main() method.
-} // Ends the StudentRegistrationForm class.`,
+        // Display the completed form
+        frame.setVisible(true);
+    }
+}`,
     output: "A Student Registration Form window opens."
   });
 
@@ -629,4 +603,301 @@ class GridBagDemo {
 }`,
     output: "A GridBagLayout window with three buttons opens."
   });
+  // Syllabus corrections: retain one focused program for each required topic.
+  replaceProgram(3, 0, {
+    label: "Abstract Shape (area and perimeter)",
+    aim: "To implement an abstract Shape class with calculateArea() and calculatePerimeter() methods.",
+    code: String.raw`abstract class Shape {
+    abstract void calculateArea();
+    abstract void calculatePerimeter();
+}
+
+class Circle extends Shape {
+    private final double radius = 4;
+
+    void calculateArea() {
+        System.out.println("Area of circle: " + (3.14 * radius * radius));
+    }
+
+    void calculatePerimeter() {
+        System.out.println("Perimeter of circle: " + (2 * 3.14 * radius));
+    }
+}
+
+class Triangle extends Shape {
+    private final double base = 3;
+    private final double height = 4;
+    private final double side1 = 2;
+    private final double side2 = 4;
+    private final double side3 = 3;
+
+    void calculateArea() {
+        System.out.println("Area of triangle: " + (0.5 * base * height));
+    }
+
+    void calculatePerimeter() {
+        System.out.println("Perimeter of triangle: " + (side1 + side2 + side3));
+    }
+}
+
+public class AbstractShapes {
+    public static void main(String[] args) {
+        Shape circle = new Circle();
+        circle.calculateArea();
+        circle.calculatePerimeter();
+
+        Shape triangle = new Triangle();
+        triangle.calculateArea();
+        triangle.calculatePerimeter();
+    }
+}`,
+    output: "Area of circle: 50.24\nPerimeter of circle: 25.12\nArea of triangle: 6.0\nPerimeter of triangle: 9.0"
+  });
+
+  replaceProgram(4, 0, {
+    label: "Shape Interface (getArea)",
+    aim: "To implement the Shape interface using Rectangle, Circle and Triangle classes.",
+    code: String.raw`interface Shape {
+    double getArea();
+}
+
+class Rectangle implements Shape {
+    private final double length = 10;
+    private final double breadth = 5;
+
+    public double getArea() {
+        return length * breadth;
+    }
+}
+
+class Circle implements Shape {
+    private final double radius = 5;
+
+    public double getArea() {
+        return 3.14 * radius * radius;
+    }
+}
+
+class Triangle implements Shape {
+    private final double base = 5;
+    private final double height = 10;
+
+    public double getArea() {
+        return 0.5 * base * height;
+    }
+}
+
+public class DemoShape {
+    public static void main(String[] args) {
+        Shape rectangle = new Rectangle();
+        Shape circle = new Circle();
+        Shape triangle = new Triangle();
+
+        System.out.println("Area of rectangle = " + rectangle.getArea());
+        System.out.println("Area of circle = " + circle.getArea());
+        System.out.println("Area of triangle = " + triangle.getArea());
+    }
+}`,
+    output: "Area of rectangle = 50.0\nArea of circle = 78.5\nArea of triangle = 25.0"
+  });
+
+  // The checked, unchecked, custom, and logging examples are the four required exception topics.
+  experiment(5).programs = [
+    experiment(5).programs[0],
+    experiment(5).programs[1],
+    experiment(5).programs[2],
+    experiment(5).programs[4]
+  ];
+
+  replaceProgram(6, 0, {
+    label: "Thread Class",
+    aim: "To create and run multiple threads by extending the Thread class.",
+    code: String.raw`class CookingTask extends Thread {
+    private final String task;
+
+    CookingTask(String task) {
+        this.task = task;
+    }
+
+    public void run() {
+        System.out.println(task + " is being prepared by " + Thread.currentThread().getName());
+    }
+}
+
+public class Restaurant {
+    public static void main(String[] args) {
+        Thread pasta = new CookingTask("Pasta");
+        Thread salad = new CookingTask("Salad");
+        Thread dessert = new CookingTask("Dessert");
+
+        pasta.start();
+        salad.start();
+        dessert.start();
+    }
+}`,
+    output: "The three preparation messages are printed in a non-deterministic order."
+  });
+
+  addProgram(6, {
+    label: "Inter-thread Communication",
+    aim: "To demonstrate inter-thread communication using wait() and notifyAll().",
+    code: String.raw`class SharedMessage {
+    private String message;
+    private boolean available = false;
+
+    synchronized void put(String value) throws InterruptedException {
+        while (available) {
+            wait();
+        }
+        message = value;
+        available = true;
+        System.out.println("Produced: " + message);
+        notifyAll();
+    }
+
+    synchronized void get() throws InterruptedException {
+        while (!available) {
+            wait();
+        }
+        System.out.println("Consumed: " + message);
+        available = false;
+        notifyAll();
+    }
+}
+
+public class InterThreadCommunication {
+    public static void main(String[] args) {
+        SharedMessage shared = new SharedMessage();
+
+        Thread producer = new Thread(() -> {
+            try {
+                shared.put("Java Lab Message");
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        });
+
+        Thread consumer = new Thread(() -> {
+            try {
+                shared.get();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        });
+
+        consumer.start();
+        producer.start();
+    }
+}`,
+    output: "Produced: Java Lab Message\nConsumed: Java Lab Message"
+  });
+
+  const collections = experiment(8);
+  collections.programs = [
+    collections.programs[0],
+    collections.programs[1],
+    {
+      label: "HashSet Operations",
+      aim: "To demonstrate insertion, deletion, searching and traversal using HashSet.",
+      code: String.raw`import java.util.HashSet;
+
+public class HashSetExample {
+    public static void main(String[] args) {
+        HashSet<String> courses = new HashSet<>();
+        courses.add("Java");
+        courses.add("Python");
+        courses.add("C++");
+
+        courses.remove("C++");
+        System.out.println("Contains Java: " + courses.contains("Java"));
+
+        for (String course : courses) {
+            System.out.println(course);
+        }
+    }
+}`,
+      output: "Contains Java: true\nJava\nPython\n(The order of HashSet values can vary.)"
+    },
+    {
+      label: "HashMap and TreeMap",
+      aim: "To manage key-value data using HashMap and TreeMap.",
+      code: String.raw`import java.util.HashMap;
+import java.util.TreeMap;
+
+public class MapExample {
+    public static void main(String[] args) {
+        HashMap<Integer, String> hashMap = new HashMap<>();
+        hashMap.put(2, "Java");
+        hashMap.put(1, "Python");
+
+        TreeMap<Integer, String> treeMap = new TreeMap<>();
+        treeMap.putAll(hashMap);
+
+        System.out.println("HashMap: " + hashMap);
+        System.out.println("TreeMap: " + treeMap);
+    }
+}`,
+      output: "HashMap: {1=Python, 2=Java} (order can vary)\nTreeMap: {1=Python, 2=Java}"
+    },
+    {
+      label: "Iterator and ListIterator",
+      aim: "To traverse a collection using Iterator and ListIterator.",
+      code: String.raw`import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.ListIterator;
+
+public class IteratorExample {
+    public static void main(String[] args) {
+        ArrayList<String> languages = new ArrayList<>();
+        languages.add("Java");
+        languages.add("Python");
+        languages.add("C++");
+
+        Iterator<String> iterator = languages.iterator();
+        System.out.println("Forward using Iterator:");
+        while (iterator.hasNext()) {
+            System.out.println(iterator.next());
+        }
+
+        ListIterator<String> listIterator = languages.listIterator(languages.size());
+        System.out.println("Backward using ListIterator:");
+        while (listIterator.hasPrevious()) {
+            System.out.println(listIterator.previous());
+        }
+    }
+}`,
+      output: "Forward using Iterator:\nJava\nPython\nC++\nBackward using ListIterator:\nC++\nPython\nJava"
+    },
+    {
+      label: "Generic Class and Method",
+      aim: "To demonstrate a type-safe generic class and generic method.",
+      code: String.raw`class Box<T> {
+    private final T value;
+
+    Box(T value) {
+        this.value = value;
+    }
+
+    void display() {
+        System.out.println("Value: " + value);
+    }
+}
+
+public class GenericExample {
+    static <T> void printValue(T value) {
+        System.out.println("Generic method: " + value);
+    }
+
+    public static void main(String[] args) {
+        Box<Integer> integerBox = new Box<>(100);
+        Box<String> stringBox = new Box<>("Java");
+
+        integerBox.display();
+        stringBox.display();
+        printValue(95.5);
+    }
+}`,
+      output: "Value: 100\nValue: Java\nGeneric method: 95.5"
+    }
+  ];
 }());
