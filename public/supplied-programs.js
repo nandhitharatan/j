@@ -900,4 +900,23 @@ public class GenericExample {
       output: "Value: 100\nValue: Java\nGeneric method: 95.5"
     }
   ];
+
+  // Keep exactly one program for each modern-Java syllabus topic.
+  const modernJava = experiment(9);
+  modernJava.programs = [
+    modernJava.programs[1],
+    modernJava.programs[2],
+    modernJava.programs[3]
+  ];
+
+  // The Student Registration Form already covers Swing, layout, events, and lambda handling.
+  experiment(10).programs = [experiment(10).programs[0]];
+
+  // Use short, syllabus-focused names in the program index.
+  experiment(5).programs[3].label = "Exception Logging";
+  experiment(6).programs[1].label = "Runnable Interface";
+  experiment(7).programs[0].label = "Byte Stream";
+  experiment(7).programs[1].label = "Character Stream";
+  experiment(7).programs[2].label = "Serialization and Deserialization";
+  experiment(7).programs[3].label = "Try-with-resources";
 }());
