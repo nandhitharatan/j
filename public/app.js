@@ -43,37 +43,3 @@ toggle.addEventListener("click", function () {
   const hidden = learnContent.classList.toggle("code-hidden");
   toggle.textContent = hidden ? "Show Code" : "Hide Code";
 });
-const editor = document.getElementById("code-editor");
-editor.value = program.code;
-const runButton = document.getElementById("run-code");
-const staticRunnerMessage = window.JAVA_RUNNER_DISABLED_MESSAGE || "";
-if (staticRunnerMessage) {
-  runButton.disabled = true;
-  runButton.title = staticRunnerMessage;
-  runButton.textContent = "Compile and Run (Local only)";
-  document.getElementById("program-errors").textContent = staticRunnerMessage;
-}
-runButton.addEventListener("click", async function () {
-  const button = runButton;
-  const output = document.getElementById("program-output");
-  const errors = document.getElementById("program-errors");
-  button.disabled = true;
-  button.textContent = "Compiling...";
-  output.textContent = "";
-  errors.textContent = "Working...";
-  try {
-    const response = await fetch("/api/run", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code: editor.value, input: document.getElementById("standard-input").value })
-    });
-    const result = await response.json();
-    output.textContent = result.output || "(no standard output)";
-    errors.textContent = result.error || "No errors.";
-  } catch (error) {
-    errors.textContent = "Could not reach the local Java runner: " + error.message;
-  } finally {
-    button.disabled = false;
-    button.textContent = "Compile and Run";
-  }
-});

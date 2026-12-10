@@ -6,5 +6,5 @@ document.getElementById("experiment-nav").innerHTML = LAB_EXPERIMENTS.map(functi
   return '<a class="' + (item.id === experiment.id ? "active" : "") + '" href="experiment.html?exp=' + item.id + '">' + item.id + ". " + item.title + "</a>";
 }).join("");
 document.getElementById("program-list").innerHTML = experiment.programs.map(function (program, index) {
-  return '<a class="program-card" href="program.html?exp=' + experiment.id + '&program=' + index + '"><span>Program ' + (index + 1) + '</span><strong>' + program.label + '</strong><em>Open Learn and Practice Mode &rarr;</em></a>';
+  return '<a class="program-card" href="program.html?exp=' + experiment.id + '&program=' + index + '"><span>Program ' + (index + 1) + '</span><strong>' + program.label + '</strong><em>Open study page &rarr;</em></a>';
 }).join("");
